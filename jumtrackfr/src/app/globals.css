@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geologica:wght@300;400;500;600;700;800&display=swap');
+
+@theme {
+    --font-geologica: "Geologica", sans-serif;
+    --font-instrument: "Instrument Serif", serif;
+}
+
+:root {
+    --coral: #F05A28;
+    --coral-light: #FF7A4D;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Geologica', sans-serif;
+    background-color: #F5F2ED;
+    color: #16120E;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Grain overlay */
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    opacity: 0.025;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 5px;
+}
+
+::-webkit-scrollbar-track {
+    background: #F5F2ED;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #F05A28;
+    border-radius: 99px;
+}
+
+/* Bar animation utility */
+.bar-animate {
+    animation: barGrow 1s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@keyframes barGrow {
+    from {
+        height: 0;
+    }
+
+    to {
+        height: var(--bar-h);
+    }
+}
+
+/* Stagger helpers */
+.delay-100 {
+    animation-delay: 100ms;
+}
+
+.delay-150 {
+    animation-delay: 150ms;
+}
+
+.delay-200 {
+    animation-delay: 200ms;
+}
+
+.delay-250 {
+    animation-delay: 250ms;
+}
+
+.delay-300 {
+    animation-delay: 300ms;
+}
+
+.delay-350 {
+    animation-delay: 350ms;
+}
+
+.delay-400 {
+    animation-delay: 400ms;
+}
+
+.delay-500 {
+    animation-delay: 500ms;
+}
+
+/* Tooltip */
+.tooltip-wrap:hover .tooltip-box {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-4px);
+}
+
+.tooltip-box {
+    opacity: 0;
+    transition: opacity 0.2s, transform 0.2s;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Nav active bg */
+.nav-active {
+    background: linear-gradient(135deg, rgba(240, 90, 40, 0.12), rgba(240, 90, 40, 0.06));
+}
+
+/* Chart SVG path draw */
+.chart-path {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: drawPath 2s 0.5s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+
+@keyframes drawPath {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* Fade in for chart area */
+.chart-area-fade {
+    opacity: 0;
+    animation: fadeArea 0.5s 2.3s forwards;
+}
+
+@keyframes fadeArea {
+    to {
+        opacity: 1;
+    }
+}

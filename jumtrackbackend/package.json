@@ -1,0 +1,37 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "backend logic for jumtrack",
+  "homepage": "https://github.com/Timidelad/jumtrackbackend#readme",
+  "bugs": {
+    "url": "https://github.com/Timidelad/jumtrackbackend/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Timidelad/jumtrackbackend.git"
+  },
+  "license": "ISC",
+  "author": "timi delad",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon index.js",
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "axios": "^1.13.2",
+    "bcrypt": "^6.0.0",
+    "cheerio": "^1.1.2",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^8.20.2",
+    "node-cron": "^4.2.1",
+    "nodemailer": "^8.0.2",
+    "sib-api-v3-sdk": "^8.5.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  }
+}
